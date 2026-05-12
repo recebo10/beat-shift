@@ -1,0 +1,20 @@
+type WeekStatus = 
+ record {
+   songs: vec SongStatus;
+   unlocked: bool;
+ };
+type WeekId = nat;
+type SongStatus = 
+ record {
+   beaten: bool;
+   bestScore: Score;
+ };
+type SongIndex = nat;
+type Score = nat;
+type GameState = record {weeks: vec WeekStatus;};
+service : {
+  getGameState: () -> (GameState) query;
+  recordSongComplete: (weekId: WeekId, songIndex: SongIndex, score: Score) ->
+   ();
+  resetProgress: () -> ();
+}

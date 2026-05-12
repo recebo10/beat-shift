@@ -1,0 +1,27 @@
+{
+  "overview": "A Friday Night Funkin'-style rhythm game with a Story Mode where you guide a character through 3 weeks of music battles. Your character evolves from a snail to a cat to a human as you unlock new weeks. Hit notes on the beat using arrow keys or WASD, defeat opponents, and unlock all 9 songs across 3 unique weeks — each with its own background and rival.",
+  "features": [
+    "Story Mode with 3 unlockable weeks",
+    "3 songs per week (9 total)",
+    "Character evolution: snail → cat → human",
+    "Unique opponent and background per week",
+    "Arrow keys and WASD controls",
+    "Score, combo, and health bar",
+    "Hit/miss detection with visual feedback",
+    "Freeplay mode for unlocked songs",
+    "Pixelated-but-smooth art style",
+    "Pause, results screen, and full menu navigation"
+  ],
+  "category": "game",
+  "tags": [
+    "rhythm-game",
+    "fnf",
+    "story-mode",
+    "pixel-art",
+    "music-game",
+    "arrow-keys",
+    "freeplay",
+    "week-progression"
+  ],
+  "last_updated": "2026-05-12T06:43:54.351Z"
+}

@@ -1,0 +1,17 @@
+// Version: 1.0.0
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Score__900553349 = Nat;
+type SongStatus__509736462 = {beaten : Bool; bestScore : Score__900553349};
+type WeekStatus__748549823 =
+  {songs : [SongStatus__509736462]; unlocked : Bool};
+actor {
+  stable state : {var weeks : List__415060402<WeekStatus__748549823>}
+};

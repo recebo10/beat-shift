@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: GeneralSans;
+    --font-body: GeneralSans;
+    --font-mono: GeistMono;
+    --radius: 0.625rem;
+
+    --background: 0.12 0 0;
+    --foreground: 0.95 0.02 240;
+    --card: 0.16 0 0;
+    --card-foreground: 0.95 0.02 240;
+    --popover: 0.18 0 0;
+    --popover-foreground: 0.95 0.02 240;
+
+    --primary: 0.58 0.19 285;
+    --primary-foreground: 0.95 0 0;
+
+    --secondary: 0.72 0.18 60;
+    --secondary-foreground: 0.12 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.65 0.02 240;
+
+    --accent: 0.65 0.21 195;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.6 0.22 22;
+    --destructive-foreground: 0.95 0 0;
+
+    --border: 0.25 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.65 0.21 195;
+
+    --chart-1: 0.65 0.21 195;
+    --chart-2: 0.58 0.19 285;
+    --chart-3: 0.72 0.18 60;
+    --chart-4: 0.5 0.17 25;
+    --chart-5: 0.75 0.12 130;
+
+    --sidebar: 0.16 0 0;
+    --sidebar-foreground: 0.95 0.02 240;
+    --sidebar-primary: 0.58 0.19 285;
+    --sidebar-primary-foreground: 0.95 0 0;
+    --sidebar-accent: 0.65 0.21 195;
+    --sidebar-accent-foreground: 0.12 0 0;
+    --sidebar-border: 0.25 0 0;
+    --sidebar-ring: 0.65 0.21 195;
+  }
+
+  .dark {
+    --background: 0.145 0 0;
+    --foreground: 0.95 0 0;
+    --card: 0.18 0 0;
+    --card-foreground: 0.95 0 0;
+    --popover: 0.22 0 0;
+    --popover-foreground: 0.95 0 0;
+
+    --primary: 0.8 0 0;
+    --primary-foreground: 0.145 0 0;
+
+    --secondary: 0.22 0 0;
+    --secondary-foreground: 0.85 0 0;
+    --muted: 0.22 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.8 0 0;
+    --accent-foreground: 0.145 0 0;
+
+    --destructive: 0.65 0.19 22;
+    --destructive-foreground: 0.145 0 0;
+
+    --border: 0.28 0 0;
+    --input: 0.28 0 0;
+    --ring: 0.8 0 0;
+
+    --chart-1: 0.49 0.24 264;
+    --chart-2: 0.7 0.17 162;
+    --chart-3: 0.77 0.19 70;
+    --chart-4: 0.63 0.27 304;
+    --chart-5: 0.65 0.25 16;
+
+    --sidebar: 0.18 0 0;
+    --sidebar-foreground: 0.95 0 0;
+    --sidebar-primary: 0.8 0 0;
+    --sidebar-primary-foreground: 0.145 0 0;
+    --sidebar-accent: 0.22 0 0;
+    --sidebar-accent-foreground: 0.85 0 0;
+    --sidebar-border: 0.28 0 0;
+    --sidebar-ring: 0.8 0 0;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  @font-face {
+    font-family: "GeneralSans";
+    src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "GeistMono";
+    src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+
+  .pixel-grid {
+    background-image: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 1px,
+      rgba(0, 212, 255, 0.05) 1px,
+      rgba(0, 212, 255, 0.05) 2px
+    );
+    background-size: 100% 2px;
+  }
+
+  .glow-accent {
+    text-shadow: 0 0 8px oklch(0.65 0.21 195 / 0.6), 0 0 16px
+      oklch(0.65 0.21 195 / 0.3);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 8px 24px 0 rgba(0, 212, 255, 0.12), 0 4px 12px 0
+      rgba(0, 0, 0, 0.4);
+  }
+
+  .shadow-accent {
+    box-shadow: 0 0 16px 0 rgba(0, 212, 255, 0.4), inset 0 0 8px 0
+      rgba(0, 212, 255, 0.1);
+  }
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Pixel text style */
+  .pixel-text {
+    font-family: "Courier New", "GeistMono", monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* Game canvas rendering */
+  .game-canvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  /* Note lane colors */
+  .note-lane-left {
+    --lane-color: #ff6baf;
+    --lane-glow: rgba(255, 107, 175, 0.5);
+    border-color: #ff6baf;
+    background-color: rgba(255, 107, 175, 0.12);
+  }
+  .note-lane-down {
+    --lane-color: #4da6ff;
+    --lane-glow: rgba(77, 166, 255, 0.5);
+    border-color: #4da6ff;
+    background-color: rgba(77, 166, 255, 0.12);
+  }
+  .note-lane-up {
+    --lane-color: #4dff88;
+    --lane-glow: rgba(77, 255, 136, 0.5);
+    border-color: #4dff88;
+    background-color: rgba(77, 255, 136, 0.12);
+  }
+  .note-lane-right {
+    --lane-color: #ff4d4d;
+    --lane-glow: rgba(255, 77, 77, 0.5);
+    border-color: #ff4d4d;
+    background-color: rgba(255, 77, 77, 0.12);
+  }
+
+  /* Note hit feedback keyframes */
+  @keyframes miss-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-6px);
+    }
+    40% {
+      transform: translateX(6px);
+    }
+    60% {
+      transform: translateX(-4px);
+    }
+    80% {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes sing-pulse {
+    0% {
+      transform: scale(1);
+      filter: brightness(1);
+    }
+    100% {
+      transform: scale(1.06);
+      filter: brightness(1.2);
+    }
+  }
+
+  @keyframes float-ghost {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes note-fall {
+    from {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes hit-burst {
+    0% {
+      transform: scale(0.8);
+      opacity: 1;
+    }
+    60% {
+      transform: scale(1.4);
+      opacity: 0.8;
+    }
+    100% {
+      transform: scale(1.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes title-glow-pulse {
+    0%,
+    100% {
+      text-shadow: 0 0 20px rgba(0, 212, 255, 0.8), 0 0 40px
+        rgba(0, 212, 255, 0.4), 4px 4px 0 #003344;
+    }
+    50% {
+      text-shadow: 0 0 30px rgba(0, 212, 255, 1), 0 0 60px
+        rgba(0, 212, 255, 0.6), 4px 4px 0 #003344;
+    }
+  }
+
+  .animate-title-glow {
+    animation: title-glow-pulse 2.5s ease-in-out infinite;
+  }
+
+  .note-hit-burst {
+    animation: hit-burst 0.4s ease-out forwards;
+  }
+}
